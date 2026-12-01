@@ -3,7 +3,7 @@ import { Container, Row, Col } from 'react-bootstrap';
 import ProductCard from '../components/ProductCard';
 import { products, isNewProduct } from '../data/products';
 import useImagePreloader from '../hooks/useImagePreloader';
-import { FREE_SHIPPING_THRESHOLD } from '../data/freeShippingThreshold';
+import { FREE_SHIPPING_THRESHOLD, MYSTERY_ITEM_THRESHOLD } from '../data/freeShippingThreshold';
 import '../styles/pages.css';
 
 const CATEGORIES = ['all', 'pin', 'print', 'rectangular sticker', 'sticker sheet', 'vinyl sticker', 'keychain', 'memo pad'
@@ -51,7 +51,9 @@ function Shop() {
       </div>
 
       <div className="shop-shipping-banner">
-        Spend ${FREE_SHIPPING_THRESHOLD}, ship free - no code needed!
+        <span>Spend ${FREE_SHIPPING_THRESHOLD}, ship free - no code needed!</span>
+        <span className="shop-shipping-banner-divider" aria-hidden="true">✿</span>
+        <span>Spend ${MYSTERY_ITEM_THRESHOLD}, get a mystery market exclusive item!</span>
       </div>
 
       <Container className="shop-page py-5">

@@ -184,6 +184,11 @@
 }
 
 .shop-shipping-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.75rem;
+  row-gap: 0.2rem;
   background-color: var(--lofi-xanadu);
   color: var(--lofi-cream);
   font-family: 'Quicksand', sans-serif;
@@ -1034,6 +1039,35 @@
 .free-shipping-message-earned {
   color: var(--lofi-xanadu);
   font-weight: 600;
+}
+
+.shop-shipping-banner-divider {
+  color: var(--lofi-honey);
+}
+
+@media (max-width: 575px) {
+  .shop-shipping-banner { flex-direction: column; }
+  .shop-shipping-banner-divider { display: none; }
+}
+
+.mystery-item-message {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.85rem;
+  color: var(--lofi-chocolate);
+  margin: 0.6rem 0 0;
+}
+
+.mystery-item-message-earned {
+  color: var(--lofi-strawberry);
+  font-weight: 600;
+}
+
+.cart-promo-note {
+  font-family: 'Indie Flower', cursive;
+  font-size: 1rem;
+  color: var(--lofi-mocha);
+  text-align: center;
+  margin-bottom: 0.75rem;
 }
 
 .free-shipping-progress-track {

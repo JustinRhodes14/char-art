@@ -272,6 +272,10 @@ router.post('/create-checkout-session', async (req, res) => {
 
       shipping_options: shippingOptions,
 
+      // Shows Stripe's "Add promotion code" field (e.g. FRIEND15). Codes and
+      // their restrictions live in the Stripe Dashboard, not here.
+      allow_promotion_codes: true,
+
 success_url: `${process.env.CLIENT_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.CLIENT_URL}/cart`,
     });

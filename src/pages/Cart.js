@@ -3,7 +3,7 @@ import { Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { CartContext } from '../features/cart/cartContext';
 import { API_BASE_URL } from '../api';
-import { FREE_SHIPPING_THRESHOLD } from '../data/freeShippingThreshold';
+import { FREE_SHIPPING_THRESHOLD, MYSTERY_ITEM_THRESHOLD } from '../data/freeShippingThreshold';
 import '../styles/pages.css';
 
 function Cart() {
@@ -32,6 +32,7 @@ function Cart() {
 
   const qualifiesForFreeShipping = total >= FREE_SHIPPING_THRESHOLD;
   const amountToFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - total);
+  const qualifiesForMysteryItem = total >= MYSTERY_ITEM_THRESHOLD;
   const freeShippingProgress = Math.min(100, (total / FREE_SHIPPING_THRESHOLD) * 100);
 
   const handleCheckout = async () => {
@@ -145,6 +146,11 @@ function Cart() {
                   style={{ width: `${freeShippingProgress}%` }}
                 />
               </div>
+              <p className={`mystery-item-message ${qualifiesForMysteryItem ? 'mystery-item-message-earned' : ''}`}>
+                {qualifiesForMysteryItem
+                  ? '✿ A mystery market exclusive item will be tucked into your order!'
+                  : `✿ Spend $${MYSTERY_ITEM_THRESHOLD} to get a mystery market exclusive item`}
+              </p>
             </div>
 
             <div className="cart-summary-row">
@@ -162,6 +168,8 @@ function Cart() {
               <strong>Total</strong>
               <strong>${total.toFixed(2)}</strong>
             </div>
+
+            <p className="cart-promo-note">Have a promo code? You can add it at checkout.</p>
 
             {error && <p className="cart-error">{error}</p>}
 

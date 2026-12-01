@@ -7,6 +7,11 @@ const stripe = require('../stripeClient');
 // In-memory only - fine for a single-process deploy, not for multiple instances.
 const processedSessions = new Set();
 
+// Orders whose merchandise subtotal (before discounts/tax/shipping) is at or
+// over this get a free mystery market-exclusive item packed in by hand. Keep in
+// sync with MYSTERY_ITEM_THRESHOLD in src/data/freeShippingThreshold.js.
+const MYSTERY_ITEM_THRESHOLD_CENTS = 4000;
+
 router.post('/', async (req, res) => {
   const sig = req.headers['stripe-signature'];
   let event;
@@ -38,7 +43,20 @@ router.post('/', async (req, res) => {
       orderId: session.id,
       customer: session.customer_details?.email,
       amount: `$${(session.amount_total / 100).toFixed(2)}`,
+      discount: session.total_details?.amount_discount
+        ? `$${(session.total_details.amount_discount / 100).toFixed(2)}`
+        : 'none',
     });
+
+    // amount_subtotal is before discounts, so a FRIEND15 order still counts
+    // its full merchandise value toward the mystery item (same as free
+    // shipping, which is also based on the pre-discount subtotal).
+    if (session.amount_subtotal >= MYSTERY_ITEM_THRESHOLD_CENTS) {
+      console.log('Include a mystery market exclusive item:', {
+        orderId: session.id,
+        subtotal: `$${(session.amount_subtotal / 100).toFixed(2)}`,
+      });
+    }
 
     // Both a US and a Canada shipping option are always shown (see
     // checkout.js) and the customer can pick either regardless of the
