@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.711b1778.css",
-    "main.js": "/static/js/main.68b5c7a4.js",
+    "main.css": "/static/css/main.c8e8b270.css",
+    "main.js": "/static/js/main.bd375a76.js",
     "static/js/453.9a666ab0.chunk.js": "/static/js/453.9a666ab0.chunk.js",
     "static/media/artist.jpeg": "/static/media/artist.0171610cd027cc7c1d02.jpeg",
     "static/media/carousel_art6.jpeg": "/static/media/carousel_art6.1a0ac30856ab9e864cf2.jpeg",
@@ -64,12 +64,12 @@
     "static/media/Sticker_1.PNG": "/static/media/Sticker_1.99a5b40df6ca89c2f2c2.PNG",
     "static/media/Sticker_5.PNG": "/static/media/Sticker_5.d7dfbd296f9ba6e0eee1.PNG",
     "index.html": "/index.html",
-    "main.711b1778.css.map": "/static/css/main.711b1778.css.map",
-    "main.68b5c7a4.js.map": "/static/js/main.68b5c7a4.js.map",
+    "main.c8e8b270.css.map": "/static/css/main.c8e8b270.css.map",
+    "main.bd375a76.js.map": "/static/js/main.bd375a76.js.map",
     "453.9a666ab0.chunk.js.map": "/static/js/453.9a666ab0.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.711b1778.css",
-    "static/js/main.68b5c7a4.js"
+    "static/css/main.c8e8b270.css",
+    "static/js/main.bd375a76.js"
   ]
 }
